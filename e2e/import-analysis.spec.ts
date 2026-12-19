@@ -60,6 +60,8 @@ const CSV = [
 test.describe('statement import', () => {
   test('CSV: read on the device, duplicates flagged, reviewed, saved', async ({ page }) => {
     test.slow();
+    // Keep the current-month view aligned with the statement fixture.
+    await page.clock.setFixedTime(new Date(2026, 10, 8, 12));
     const sent: string[] = [];
     page.on('request', (r) => {
       if (/groq|openrouter|generativelanguage/.test(r.url())) sent.push(r.url());
