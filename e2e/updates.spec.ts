@@ -108,6 +108,8 @@ test.describe('updates: logging activity', () => {
   });
 
   test('notes without an amount go to the AI provider, flagged for review', async ({ page }) => {
+    // The mocked provider returns a November 2026 transaction.
+    await page.clock.setFixedTime(new Date(2026, 10, 8, 12));
     let sent = '';
     await page.route('https://api.groq.com/**', async (route) => {
       const req = route.request();
